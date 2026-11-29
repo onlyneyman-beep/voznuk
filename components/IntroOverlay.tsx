@@ -1,54 +1,68 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import type { IntroItem } from "@/lib/types";
 
-const STEP_MS = 1100;
+const STEP_MS = 900;
 
-export default function IntroOverlay({ items }: { items: IntroItem[] }) {
-  const router = useRouter();
+export default function IntroOverlay({
+  items,
+  onDone,
+}: {
+  items: IntroItem[];
+  onDone: () => void;
+}) {
   const [active, setActive] = useState(0);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
     document.body.dataset.homeActive = "true";
+    document.body.dataset.homePhase = "loading";
     if (items.length === 0) {
-      setDone(true);
-      delete document.body.dataset.homeActive;
+      finish();
       return;
     }
     const iv = setInterval(() => {
       setActive((a) => {
         if (a + 1 >= items.length) {
           clearInterval(iv);
-          setDone(true);
-          delete document.body.dataset.homeActive;
+          finish();
           return a;
         }
         return a + 1;
       });
     }, STEP_MS);
-    const to = setTimeout(() => {
-      setDone(true);
-      delete document.body.dataset.homeActive;
-    }, items.length * STEP_MS + 600);
     return () => {
       clearInterval(iv);
-      clearTimeout(to);
-      delete document.body.dataset.homeActive;
+      cleanup();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items.length]);
+
+  function finish() {
+    setDone(true);
+    document.body.dataset.homePhase = "done";
+    setTimeout(() => {
+      cleanup();
+      onDone();
+    }, 700);
+  }
+
+  function cleanup() {
+    delete document.body.dataset.homeActive;
+  }
+
+  function skip() {
+    if (!done) finish();
+  }
 
   if (items.length === 0) return null;
 
   return (
     <div
       className={`intro-overlay${done ? " is-done" : ""}`}
-      onClick={() => {
-        setDone(true);
-        delete document.body.dataset.homeActive;
-      }}
+      onClick={skip}
+      aria-hidden="true"
     >
       {items.map((item, i) => (
         // eslint-disable-next-line @next/next/no-img-element
@@ -56,12 +70,11 @@ export default function IntroOverlay({ items }: { items: IntroItem[] }) {
           key={item.label}
           src={item.image}
           alt=""
-          aria-hidden="true"
-          className={i === active && !done ? "is-active" : ""}
+          className={`intro-image${i === active && !done ? " is-active" : ""}`}
         />
       ))}
       {!done && (
-        <div className="intro-label">
+        <div className="intro-label" key={active}>
           <span>{items[active]?.label}</span>
         </div>
       )}

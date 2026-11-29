@@ -38,12 +38,17 @@
       "image": "/placeholders/cover-02.jpg"
     },
     {
-      "label": "Portraits",
+      "label": "Artist",
+      "href": "/about",
+      "image": "/placeholders/about.jpg"
+    },
+    {
+      "label": "Brands",
       "href": "/work/portraits",
       "image": "/placeholders/cover-03.jpg"
     },
     {
-      "label": "Motion",
+      "label": "Magazine",
       "href": "/work/city-motion",
       "image": "/placeholders/cover-04.jpg"
     }
