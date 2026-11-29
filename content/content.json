@@ -1,0 +1,142 @@
+{
+  "site": {
+    "brandLine1": "Meech",
+    "brandLine2": "213",
+    "metaTitle": "Meech 213 | Photography and Film",
+    "metaDescription": "Photography and films spanning editorial portraits, fashion, beauty and motion.",
+    "footerLeft": "© All rights reserved.",
+    "footerCreditLabel": "Site by Studio",
+    "footerCreditUrl": "/"
+  },
+  "socials": [
+    {
+      "label": "Email",
+      "url": "mailto:hello@example.com"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/example"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://facebook.com/example"
+    },
+    {
+      "label": "Twitter",
+      "url": "https://x.com/example"
+    }
+  ],
+  "intro": [
+    {
+      "label": "Fashion",
+      "href": "/work/editorial-noir",
+      "image": "/placeholders/cover-01.jpg"
+    },
+    {
+      "label": "Beauty",
+      "href": "/work/soft-light",
+      "image": "/placeholders/cover-02.jpg"
+    },
+    {
+      "label": "Portraits",
+      "href": "/work/portraits",
+      "image": "/placeholders/cover-03.jpg"
+    },
+    {
+      "label": "Motion",
+      "href": "/work/city-motion",
+      "image": "/placeholders/cover-04.jpg"
+    }
+  ],
+  "works": [
+    {
+      "slug": "editorial-noir",
+      "type": "photo",
+      "topName": "Editorial",
+      "bottomName": "Noir",
+      "cover": "/placeholders/cover-01.jpg",
+      "videoSrc": null,
+      "items": [
+        {
+          "src": "/placeholders/img-01.jpg",
+          "poster": null
+        },
+        {
+          "src": "/placeholders/img-02.jpg",
+          "poster": null
+        },
+        {
+          "src": "/placeholders/img-03.jpg",
+          "poster": null
+        },
+        {
+          "src": "/placeholders/img-04.jpg",
+          "poster": null
+        }
+      ]
+    },
+    {
+      "slug": "soft-light",
+      "type": "video",
+      "topName": "Soft",
+      "bottomName": "Light",
+      "cover": "/placeholders/cover-02.jpg",
+      "videoSrc": "/placeholders/vid-01.mp4",
+      "items": [
+        {
+          "src": "/placeholders/vid-01.mp4",
+          "poster": "/placeholders/img-02.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "portraits",
+      "type": "photo",
+      "topName": "Studio",
+      "bottomName": "Portraits",
+      "cover": "/placeholders/cover-03.jpg",
+      "videoSrc": null,
+      "items": [
+        {
+          "src": "/placeholders/img-05.jpg",
+          "poster": null
+        },
+        {
+          "src": "/placeholders/img-06.jpg",
+          "poster": null
+        },
+        {
+          "src": "/placeholders/img-01.jpg",
+          "poster": null
+        }
+      ]
+    },
+    {
+      "slug": "city-motion",
+      "type": "video",
+      "topName": "City",
+      "bottomName": "Motion",
+      "cover": "/placeholders/cover-04.jpg",
+      "videoSrc": "/placeholders/vid-02.mp4",
+      "items": [
+        {
+          "src": "/placeholders/vid-02.mp4",
+          "poster": "/placeholders/img-03.jpg"
+        },
+        {
+          "src": "/placeholders/vid-03.mp4",
+          "poster": "/placeholders/img-04.jpg"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "heading": "This is the artist statement. Replace it in the admin panel with your own story — who you are, what you shoot and where you are based.",
+    "mission": "My mission is to deliver high fashion and beauty artistically, while providing excellent personal attention and a unique experience for each and every client.",
+    "portrait": "/placeholders/about.jpg",
+    "paragraphs": [
+      "Replace this paragraph in the admin panel. Write about your services: editorial, beauty, portrait and motion work.",
+      "Add a second paragraph with your clients, publications or anything else worth mentioning."
+    ]
+  }
+}
